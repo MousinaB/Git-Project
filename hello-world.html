@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b18">
+  <title>Hello, World! — A little moment of magic</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #090b18;
+      color: #f8f7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(120, 69, 255, .23), transparent 54%),
+        radial-gradient(ellipse at 8% 8%, rgba(35, 205, 220, .12), transparent 42%),
+        #090b18;
+    }
+
+    .scene {
+      position: relative;
+      isolation: isolate;
+      width: min(100% - 2rem, 900px);
+      padding: clamp(3.5rem, 10vw, 7.5rem) 1.5rem;
+      text-align: center;
+    }
+
+    .glow {
+      position: absolute;
+      z-index: -1;
+      width: min(70vw, 510px);
+      aspect-ratio: 1;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: conic-gradient(from 180deg, #5de5e0, #8476ff, #e775d8, #5de5e0);
+      filter: blur(95px);
+      opacity: .15;
+      animation: breathe 8s ease-in-out infinite alternate;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: 1.5rem;
+      padding: .55rem .9rem;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,.045);
+      color: #b9bfd5;
+      font-size: .72rem;
+      font-weight: 650;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    .sparkle { color: #72e9e2; font-size: .95rem; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4rem, 13vw, 8.5rem);
+      font-weight: 760;
+      letter-spacing: -.085em;
+      line-height: .98;
+    }
+
+    h1 span {
+      display: block;
+      padding: 0 .06em .12em;
+      background: linear-gradient(105deg, #fff 8%, #b4bbff 47%, #75e6df 93%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      max-width: 34rem;
+      margin: 1.6rem auto 0;
+      color: #a7adc3;
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      line-height: 1.8;
+    }
+
+    .rule {
+      width: 3.5rem;
+      height: 1px;
+      margin: 2.3rem auto 0;
+      background: linear-gradient(90deg, transparent, #86e7e1, transparent);
+    }
+
+    .footer {
+      margin-top: 1.2rem;
+      color: #6f758b;
+      font-size: .78rem;
+      letter-spacing: .04em;
+    }
+
+    @keyframes breathe {
+      from { opacity: .11; transform: translate(-50%, -50%) scale(.92); }
+      to { opacity: .22; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> A little moment of magic</div>
+    <h1>Hello,<span>World!</span></h1>
+    <p>Every great adventure starts with a simple hello.<br>Here’s to whatever comes next.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="footer">Made with a little wonder</div>
+  </main>
+</body>
+</html>
